@@ -18,13 +18,13 @@ patches:
 images:
 - name: broadcaster
   newName: ghcr.io/gelato1337/broadcaster
-  newTag: 7bed1a86eebdefaea7ddaa63913970d6acbcf804
+  newTag: 4dbde8d88fd9a1134e95194186d51b71cdc2b5b4
 - name: todo-app
   newName: ghcr.io/gelato1337/todo-app
-  newTag: 7bed1a86eebdefaea7ddaa63913970d6acbcf804
+  newTag: 4dbde8d88fd9a1134e95194186d51b71cdc2b5b4
 - name: todo-backend
   newName: ghcr.io/gelato1337/todo-backend
-  newTag: 7bed1a86eebdefaea7ddaa63913970d6acbcf804
+  newTag: 4dbde8d88fd9a1134e95194186d51b71cdc2b5b4
 - name: wiki-todo
   newName: ghcr.io/gelato1337/wiki-todo
-  newTag: 7bed1a86eebdefaea7ddaa63913970d6acbcf804
+  newTag: 4dbde8d88fd9a1134e95194186d51b71cdc2b5b4
