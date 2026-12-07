@@ -10,7 +10,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: production
 resources:
-- https://github.com/Gelato1337/devops-with-kubernetes-config//base?ref=v1.0.1
+- https://github.com/Gelato1337/devops-with-kubernetes-config//base?ref=v1.1.0
 - backup-pvc.yaml
 - backup-cronjob.yaml
 patches:
@@ -18,13 +18,13 @@ patches:
 images:
 - name: broadcaster
   newName: ghcr.io/gelato1337/broadcaster
-  newTag: v1.0.1
+  newTag: v1.1.0
 - name: todo-app
   newName: ghcr.io/gelato1337/todo-app
-  newTag: v1.0.1
+  newTag: v1.1.0
 - name: todo-backend
   newName: ghcr.io/gelato1337/todo-backend
-  newTag: v1.0.1
+  newTag: v1.1.0
 - name: wiki-todo
   newName: ghcr.io/gelato1337/wiki-todo
-  newTag: v1.0.1
+  newTag: v1.1.0
