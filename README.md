@@ -58,3 +58,16 @@ reaches production directly.
 kubectl kustomize overlays/staging         # what staging gets
 kubectl kustomize overlays/production      # fetches base/ at the pinned tag from GitHub
 ```
+
+## Test of the split (2026-12-08)
+
+1. The ArgoCD Applications were re-pointed from the code repository's `project-gitops/overlays/*` to this
+   repository (`kubectl apply -n argocd -f argocd/`): both stayed Synced/Healthy, no pod was restarted (same
+   manifests and images). Production's base was pinned to `v1.0.1`, the tag made on the first commit here.
+2. Code commit `4dbde8d` (the move itself) → workflow in the code repository → commit here
+   "Release the project 4dbde8d to staging" (pushed with the deploy key) → staging runs `todo-app:4dbde8d...`.
+3. Code commit `c685aef` (footer text) → "Release the project c685aef to staging" → staging shows the new footer,
+   production unchanged (`todo-app:v1.0.1`).
+4. Tag `v1.1.0` in the code repository → images `:v1.1.0`, this repository's `main` tagged `v1.1.0` (at `dd7b71f`),
+   then "Release the project v1.1.0 to production" (base `?ref=v1.1.0`, images `v1.1.0`) → production runs
+   `todo-app:v1.1.0`, shows the new footer, and a new todo reached the (mock) chat.
