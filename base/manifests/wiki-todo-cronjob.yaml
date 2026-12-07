@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: wiki-todo-cronjob
+spec:
+  schedule: "0 * * * *" # every hour, on the hour (cluster time zone: UTC)
+  concurrencyPolicy: Forbid # never two runs at the same time
+  successfulJobsHistoryLimit: 3 # keep the last finished Jobs (and their pods, for kubectl logs)
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2 # retry a failed run at most twice
+      template:
+        spec:
+          restartPolicy: Never # a failed run gets a new pod, so its logs stay readable
+          containers:
+            - name: wiki-todo
+              image: wiki-todo # placeholder: kustomization.yaml sets the real image
+              envFrom:
+                - configMapRef:
+                    name: wiki-todo-config

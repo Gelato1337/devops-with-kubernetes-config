@@ -1,0 +1,22 @@
+# ArgoCD Application for the project's staging environment (4.9, 4.10). Staging: every commit to the code repository's main.
+# Apply once: kubectl apply -n argocd -f argocd/staging.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: project-staging
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Gelato1337/devops-with-kubernetes-config # the configuration repository (4.10)
+    path: overlays/staging
+    targetRevision: main
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true # the Secrets are applied by hand first, which usually creates the namespace already

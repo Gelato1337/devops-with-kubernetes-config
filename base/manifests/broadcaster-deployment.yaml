@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broadcaster-dep
+spec:
+  replicas: 2 # tested with 6 (see broadcaster/README.md in the code repository); the NATS queue group keeps messages from being sent twice
+  selector:
+    matchLabels:
+      app: broadcaster
+  template:
+    metadata:
+      labels:
+        app: broadcaster
+    spec:
+      containers:
+        - name: broadcaster
+          image: broadcaster # placeholder: kustomization.yaml sets the real image
+          resources:
+            requests:
+              cpu: 5m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          envFrom:
+            - configMapRef:
+                name: broadcaster-config
+          env:
+            - name: WEBHOOK_URL # the chat service's webhook URL: a secret, created by hand (never in git)
+              valueFrom:
+                secretKeyRef:
+                  name: broadcaster-webhook
+                  key: WEBHOOK_URL
+                  optional: true # not needed when BROADCAST_MODE is log

@@ -1,0 +1,13 @@
+# Image cache of the todo app. Since 4.8 the volume comes from k3s' local-path class (created automatically, one per
+# environment) instead of the hand-made PersistentVolume of 1.12-4.7.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: todo-app-claim
+spec:
+  storageClassName: local-path
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Mi

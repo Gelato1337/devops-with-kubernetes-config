@@ -1,0 +1,10 @@
+# All settings of the broadcaster, except the webhook URL (a Secret, see broadcaster/README.md in the code repository). The code has no defaults.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: broadcaster-config
+data:
+  NATS_URL: nats://my-nats.nats.svc.cluster.local:4222
+  NATS_SUBJECT: todos.base # replaced by each overlay; must be the same as in the todo backend's ConfigMap
+  NATS_QUEUE: broadcaster # queue group: each message goes to ONE of the replicas, so nothing is sent twice
+  BROADCAST_MODE: discord # discord | telegram | generic | log (log = only print the messages, send nothing)

@@ -1,0 +1,30 @@
+# Production (4.9, 4.10): only tagged commits (v*) of the code repository are deployed here. Namespace production,
+# http://todo.localhost:8081. Differences from staging: the broadcaster sends the messages to the chat (Secret
+# broadcaster-webhook), and the database is backed up every night.
+#
+# The base is taken from this repository at the release tag, not from main: otherwise a change in base/ on main would
+# reach production without a release. When a v* tag is pushed in the code repository, its workflow tags this
+# repository's main with the same name (= the configuration that staging runs at that moment), then rewrites the
+# ?ref= below and the image tags.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: production
+resources:
+- https://github.com/Gelato1337/devops-with-kubernetes-config//base?ref=v1.0.1
+- backup-pvc.yaml
+- backup-cronjob.yaml
+patches:
+- path: configmaps.yaml
+images:
+- name: broadcaster
+  newName: ghcr.io/gelato1337/broadcaster
+  newTag: v1.0.1
+- name: todo-app
+  newName: ghcr.io/gelato1337/todo-app
+  newTag: v1.0.1
+- name: todo-backend
+  newName: ghcr.io/gelato1337/todo-backend
+  newTag: v1.0.1
+- name: wiki-todo
+  newName: ghcr.io/gelato1337/wiki-todo
+  newTag: v1.0.1

@@ -1,0 +1,9 @@
+# Anything in a secrets/ directory is ignored except SOPS-encrypted files (*.enc.yaml).
+**/secrets/*
+!**/secrets/*.enc.yaml
+# Never commit decrypted secrets or private keys.
+secret.yaml
+*.dec.yaml
+*.decrypted.yaml
+key.txt
+*.agekey

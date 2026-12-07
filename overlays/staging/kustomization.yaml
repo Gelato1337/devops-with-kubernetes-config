@@ -1,0 +1,30 @@
+# Staging (4.9, 4.10): every commit to main of the code repository is deployed here. Namespace staging, http://staging.todo.localhost:8081
+# Differences from production: the broadcaster only logs the messages (sends nothing), no database backup.
+# The images are written by the code repository's workflow on every push to its main (tag = commit sha).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: staging
+resources:
+- ../../base
+patches:
+- path: configmaps.yaml
+- patch: |-
+    - op: replace
+      path: /spec/rules/0/host
+      value: staging.todo.localhost
+  target:
+    kind: Ingress
+    name: todo-app-ingress
+images:
+- name: broadcaster
+  newName: ghcr.io/gelato1337/broadcaster
+  newTag: 7bed1a86eebdefaea7ddaa63913970d6acbcf804
+- name: todo-app
+  newName: ghcr.io/gelato1337/todo-app
+  newTag: 7bed1a86eebdefaea7ddaa63913970d6acbcf804
+- name: todo-backend
+  newName: ghcr.io/gelato1337/todo-backend
+  newTag: 7bed1a86eebdefaea7ddaa63913970d6acbcf804
+- name: wiki-todo
+  newName: ghcr.io/gelato1337/wiki-todo
+  newTag: 7bed1a86eebdefaea7ddaa63913970d6acbcf804

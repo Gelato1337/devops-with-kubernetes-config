@@ -1,0 +1,66 @@
+# Postgres for the todos: a StatefulSet with one replica and a headless Service.
+apiVersion: v1
+kind: Service
+metadata:
+  name: todo-postgres-svc
+  labels:
+    app: todo-postgres
+spec:
+  clusterIP: None # headless: the DNS name points straight at the pod (todo-postgres-ss-0.todo-postgres-svc)
+  selector:
+    app: todo-postgres
+  ports:
+    - port: 5432
+      name: postgres
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: todo-postgres-ss
+spec:
+  serviceName: todo-postgres-svc
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-postgres
+  template:
+    metadata:
+      labels:
+        app: todo-postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:18.7-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: postgres
+              containerPort: 5432
+          env:
+            # user and database name: the same values the backend connects with (one place to change them)
+            - name: POSTGRES_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: todo-backend-config
+                  key: PGUSER
+            - name: POSTGRES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: todo-backend-config
+                  key: PGDATABASE
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: todo-postgres
+                  key: POSTGRES_PASSWORD
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql # Postgres 18 images keep the data under this directory
+  volumeClaimTemplates: # one PersistentVolumeClaim per replica: data-todo-postgres-ss-0
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: local-path # k3s creates the PersistentVolume automatically
+        resources:
+          requests:
+            storage: 100Mi

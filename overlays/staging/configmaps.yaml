@@ -1,0 +1,15 @@
+# Strategic merge patches: only the keys listed here change, the rest of each ConfigMap comes from the base.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-backend-config
+data:
+  NATS_SUBJECT: todos.staging
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: broadcaster-config
+data:
+  NATS_SUBJECT: todos.staging
+  BROADCAST_MODE: log # staging: only log the messages, never forward them to the chat

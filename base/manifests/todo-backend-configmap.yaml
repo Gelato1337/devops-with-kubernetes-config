@@ -1,0 +1,16 @@
+# All settings of the todo backend. The code has no defaults: a missing value stops the app at startup.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-backend-config
+data:
+  PORT: "3000" # must match targetPort in todo-backend-service.yaml
+  TODO_MAX_LENGTH: "140" # longer todos are refused with 400 (and logged as todo_rejected)
+  # database connection (standard libpq variables); the password comes from the Secret todo-postgres
+  PGHOST: todo-postgres-svc
+  PGPORT: "5432"
+  PGUSER: todo # postgres.yaml creates this user ...
+  PGDATABASE: todo # ... and this database from the same two values
+  # NATS (4.6): every created/updated todo is published here; the broadcaster subscribes to the same subject
+  NATS_URL: nats://my-nats.nats.svc.cluster.local:4222 # the NATS Helm release "my-nats" in the namespace nats
+  NATS_SUBJECT: todos.base # replaced by each overlay: one subject per environment, so they never get each other's events

@@ -1,0 +1,12 @@
+# All settings of the todo app. The code has no defaults: a missing value stops the app at startup.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-app-config
+data:
+  PORT: "3000" # must match targetPort in todo-app-service.yaml
+  CACHE_DIR: /usr/src/app/files # where the PersistentVolume is mounted (todo-app-deployment.yaml)
+  IMAGE_URL: https://picsum.photos/1200
+  IMAGE_TTL_SECONDS: "600" # 10 minutes
+  TODO_BACKEND_URL: http://todo-backend-svc:2345 # the todo-backend Service, found through cluster DNS
+  TODO_MAX_LENGTH: "140"

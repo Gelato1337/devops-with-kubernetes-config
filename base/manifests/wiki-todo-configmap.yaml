@@ -1,0 +1,10 @@
+# All settings of the random-Wikipedia-todo job. The code has no defaults.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wiki-todo-config
+data:
+  RANDOM_ARTICLE_URL: https://en.wikipedia.org/wiki/Special:Random
+  TODO_BACKEND_URL: http://todo-backend-svc:2345 # the todo-backend Service, found through cluster DNS
+  TODO_MAX_LENGTH: "140" # same limit as the form; a longer "Read <URL>" makes the job pick another article
+  USER_AGENT: dwk-project-wiki-todo/1.0 (DevOps with Kubernetes course exercise)

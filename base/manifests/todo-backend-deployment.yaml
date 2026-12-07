@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-backend-dep
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-backend
+  template:
+    metadata:
+      labels:
+        app: todo-backend
+    spec:
+      containers:
+        - name: todo-backend
+          image: todo-backend # placeholder: kustomization.yaml sets the real image
+          # Ready only while the database answers (4.2). No livenessProbe: a restart would not fix the database.
+          readinessProbe:
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 6
+            httpGet:
+              path: /healthz
+              port: 3000
+          envFrom: # every key of the ConfigMap becomes an env variable
+            - configMapRef:
+                name: todo-backend-config
+          env:
+            - name: PGPASSWORD # from the Secret todo-postgres (SOPS-encrypted in secrets/ of this repository)
+              valueFrom:
+                secretKeyRef:
+                  name: todo-postgres
+                  key: POSTGRES_PASSWORD

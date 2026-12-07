@@ -1,0 +1,18 @@
+# The project's common base (4.9): everything both environments run. No namespace and no image tags here; the
+# overlays (../overlays/staging, ../overlays/production) add those and their own differences.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - manifests/todo-app-configmap.yaml
+  - manifests/todo-app-pvc.yaml
+  - manifests/todo-app-deployment.yaml
+  - manifests/todo-app-service.yaml
+  - manifests/todo-app-ingress.yaml
+  - manifests/todo-backend-configmap.yaml
+  - manifests/todo-backend-deployment.yaml
+  - manifests/todo-backend-service.yaml
+  - manifests/postgres.yaml
+  - manifests/wiki-todo-configmap.yaml
+  - manifests/wiki-todo-cronjob.yaml
+  - manifests/broadcaster-configmap.yaml
+  - manifests/broadcaster-deployment.yaml

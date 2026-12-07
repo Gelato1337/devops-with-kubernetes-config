@@ -1,0 +1,13 @@
+# Where the nightly database backups are kept (production only). k3s' local-path class creates the volume when the
+# first backup Job starts (until then the claim is Pending, and ArgoCD shows the app as Progressing).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: todo-backup-claim
+spec:
+  storageClassName: local-path
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 200Mi
